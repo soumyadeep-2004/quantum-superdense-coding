@@ -1,0 +1,13 @@
+# Python 3.11 recommended
+# Core simulation uses the Python standard library.
+
+# Optional quantum circuit verification
+qiskit>=2.0.0
+
+# Data analysis and visualisation
+numpy>=1.26.0
+matplotlib>=3.8.0
+seaborn>=0.13.0
+
+# Notebook environment
+jupyter>=1.0.0
