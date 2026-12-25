@@ -4,19 +4,19 @@ How does an error on one transmitted qubit affect a two-bit message? This projec
 
 **Main result** — With a 10% probability of an X error, the simulator recovered the complete message in **90.13%** of trials across 20 runs. Theory predicts 90%.
 
-[Experiment notebook](Soumyadeep_Paul_Superdense.ipynb) · [Presentation](Soumyadeep_Paul_Superdense_Coding.pdf) · [PowerPoint](Soumyadeep_Paul_Superdense_Coding.pptx) · [Raw counts](results.txt)
+[Experiment notebook](notebooks/Soumyadeep_Paul_Superdense.ipynb) · [Presentation](presentation/Soumyadeep_Paul_Superdense_Coding.pdf) · [PowerPoint](presentation/Soumyadeep_Paul_Superdense_Coding.pptx) · [Raw counts](results/results.txt)
 
 ## Quick start
 
 Use Python 3.11 from the project root. The core simulator and demo use only the standard library.
 
 ~~~bash
-python dense.py
-python demo.py
+python src/dense.py
+python src/demo.py
 ~~~
 
-- [dense.py](dense.py) checks 16 message and error combinations, then prints measurement counts at five noise levels.
-- [demo.py](demo.py) displays a histogram for one message and repeats a fixed 10% noise experiment across 20 seeds.
+- [dense.py](src/dense.py) checks 16 message and error combinations, then prints measurement counts at five noise levels.
+- [demo.py](src/demo.py) displays a histogram for one message and repeats a fixed 10% noise experiment across 20 seeds.
 
 For an interactive walkthrough, open the notebook in Jupyter or upload it to [Google Colab](https://colab.research.google.com/). Run the cells in order. The notebook includes the simulator and saved outputs.
 
@@ -71,7 +71,7 @@ All 16 checks passed. With a clean channel, Bob recovered all four messages corr
 
 ## Results
 
-The table shows input 10 with 1,024 trials per noise level and random seed 42. The same seed gives each input the same sequence of channel errors. The [full results](results.txt) include every input.
+The table shows input 10 with 1,024 trials per noise level and random seed 42. The same seed gives each input the same sequence of channel errors. The [full results](results/results.txt) include every input.
 
 | X error probability | Correct messages | Observed accuracy | Expected accuracy |
 |---:|---:|---:|---:|
@@ -89,32 +89,19 @@ At 10% noise, Bob received 10 in 927 trials and 11 in 97 trials. Repeating the e
 
 ### Why message and bit accuracy differ
 
-An X error changes exactly one of the two decoded bits. At error probability p, the expected whole-message accuracy is **1 − p**, while the expected fraction of correct individual bits is **1 − p/2**. ![accuracy vs noise](results/graphs/accuracy_vs_noise.png)
-
-At 10% noise, these are 90% and 95% respectively.
+An X error changes exactly one of the two decoded bits. At error probability p, the expected whole-message accuracy is **1 − p**, while the expected fraction of correct individual bits is **1 − p/2**. At 10% noise, these are 90% and 95% respectively.
 
 The reported values measure raw decoding accuracy. If the receiver knows that X occurs on every transmission, applying X again can undo it.
 
 ![statistical analysis](results/graphs/statistical_analysis.png)
 
-## Regenerate the figures
-
-Run these commands from the repository root. The plotting dependencies are optional for the simulator.
-
-~~~bash
-python -m pip install -r requirements.txt
-python generate_graphs.py
-~~~
-
-The script writes six PNG files to results/graphs/. The assertions check the original seed and sample counts. Update the expected counts if you change the benchmark.
-
 ## Optional Qiskit verification
 
-[optional_qiskit.py](optional_qiskit.py) reconstructs the circuit in Qiskit and compares its exact probabilities with the Python model. It reverses Qiskit’s displayed bit strings to match the Alice-first convention.
+[optional_qiskit.py](src/optional_qiskit.py) reconstructs the circuit in Qiskit and compares its exact probabilities with the Python model. It reverses Qiskit’s displayed bit strings to match the Alice-first convention.
 
 ~~~bash
 python -m pip install qiskit
-python optional_qiskit.py
+python src/optional_qiskit.py
 ~~~
 
 This optional check has not been executed. All reported results come from the standalone Python simulator.
