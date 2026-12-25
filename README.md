@@ -1,5 +1,6 @@
 # Superdense coding over a noisy quantum channel
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1ARvVQRoGLXXHOGe6RJvA-3LUZ_mcEzEA)
+
 How does an error on one transmitted qubit affect a two-bit message? This project simulates the superdense coding protocol, checks all four messages against four channel operations, and measures how often the receiver recovers both bits.
 
 **Main result** — With a 10% probability of an X error, the simulator recovered the complete message in **90.13%** of trials across 20 runs. Theory predicts 90%.
